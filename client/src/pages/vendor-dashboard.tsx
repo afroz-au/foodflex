@@ -131,6 +131,11 @@ export default function VendorDashboardPage() {
     });
   };
 
+  const getCustomerName = (customerId: string) => {
+    // Extract name from email (everything before @)
+    return customerId.split('@')[0] || customerId;
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -149,7 +154,7 @@ export default function VendorDashboardPage() {
         <div className="max-w-6xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <Link href="/onboarding" className="text-gray-600 hover:text-primary transition-colors">
+              <Link href="/vendor-select" className="text-gray-600 hover:text-primary transition-colors">
                 <ArrowLeft className="h-6 w-6" />
               </Link>
               <div>
@@ -210,9 +215,14 @@ export default function VendorDashboardPage() {
                           {order.status}
                         </Badge>
                       </div>
-                      <p className="text-gray-600 text-sm mb-2">
-                        Order • {formatTime(order.createdAt)}
-                      </p>
+                      <div className="flex items-center justify-between text-sm mb-2">
+                        <p className="text-gray-600">
+                          Order • {formatTime(order.createdAt)}
+                        </p>
+                        <p className="text-blue-600 font-medium">
+                          {getCustomerName(order.customerId)}
+                        </p>
+                      </div>
                       <div className="text-sm space-y-1 mb-3">
                         {order.items.map((item, index) => (
                           <div key={index}>
@@ -263,9 +273,14 @@ export default function VendorDashboardPage() {
                           {order.status}
                         </Badge>
                       </div>
-                      <p className="text-gray-600 text-sm mb-2">
-                        Started {formatTime(order.updatedAt)}
-                      </p>
+                      <div className="flex items-center justify-between text-sm mb-2">
+                        <p className="text-gray-600">
+                          Started {formatTime(order.updatedAt)}
+                        </p>
+                        <p className="text-blue-600 font-medium">
+                          {getCustomerName(order.customerId)}
+                        </p>
+                      </div>
                       <div className="text-sm space-y-1 mb-3">
                         {order.items.map((item, index) => (
                           <div key={index}>
@@ -331,9 +346,14 @@ export default function VendorDashboardPage() {
                           {order.status}
                         </Badge>
                       </div>
-                      <p className="text-gray-600 text-sm mb-2">
-                        Ready {formatTime(order.updatedAt)}
-                      </p>
+                      <div className="flex items-center justify-between text-sm mb-2">
+                        <p className="text-gray-600">
+                          Ready {formatTime(order.updatedAt)}
+                        </p>
+                        <p className="text-blue-600 font-medium">
+                          {getCustomerName(order.customerId)}
+                        </p>
+                      </div>
                       <div className="text-sm space-y-1 mb-3">
                         {order.items.map((item, index) => (
                           <div key={index}>

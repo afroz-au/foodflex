@@ -187,14 +187,16 @@ export default function CustomerHomePage() {
                       {restaurant.rating}
                     </span>
                   </div>
-                  <p className="text-gray-600 text-sm mb-2">{restaurant.cuisine}</p>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">
-                      <i className="fas fa-clock mr-1"></i>
-                      {restaurant.prepTime}
-                    </span>
+                  <p className="text-gray-600 text-sm mb-3">{restaurant.cuisine}</p>
+                  <div className="flex items-center justify-between">
                     <span className="text-primary font-semibold">
                       ₹{restaurant.deliveryFee} delivery
+                    </span>
+                  </div>
+                  <div className="flex justify-center mt-2">
+                    <span className="text-gray-400 text-xs">
+                      <i className="fas fa-clock mr-1"></i>
+                      {restaurant.prepTime}
                     </span>
                   </div>
                 </CardContent>
