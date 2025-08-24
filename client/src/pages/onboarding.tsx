@@ -157,7 +157,7 @@ export default function OnboardingPage() {
                 data-testid="button-vendor-role"
               >
                 <i className="fas fa-store mr-3"></i>
-                I'm a Restaurant
+                I'm Vendor
               </Button>
             </div>
           </CardContent>

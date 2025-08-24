@@ -264,18 +264,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Notify restaurant via WebSocket
       const restaurant = await storage.getRestaurant(cart.restaurantId!);
-      if (restaurant) {
-        // In a real app, you'd have restaurant user IDs
-        // For now, we'll broadcast to all connected clients
+      if (restaurant && wss) {
+        // Broadcast to all connected clients immediately
         wss.clients.forEach(client => {
           if (client.readyState === WebSocket.OPEN) {
             client.send(JSON.stringify({
               type: 'new_order',
-              order,
+              order: {
+                ...order,
+                restaurantId: cart.restaurantId,
+              },
               restaurant,
             }));
           }
         });
+        console.log(`Broadcasted new order ${order.id} for restaurant ${restaurant.name} to ${wss.clients.size} clients`);
       }
 
       res.json(order);

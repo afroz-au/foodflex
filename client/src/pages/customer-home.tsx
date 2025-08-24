@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
@@ -8,8 +8,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { RewardsWidget } from "@/components/rewards-widget";
 import { CartFooter } from "@/components/cart-footer";
 import { OrderTracker } from "@/components/order-tracker";
-import { AIAssistant } from "@/components/ai-assistant";
 import { useAuth } from "@/hooks/use-auth";
+import { ArrowLeft } from "lucide-react";
 
 interface Restaurant {
   id: string;
@@ -75,6 +75,9 @@ export default function CustomerHomePage() {
         <div className="max-w-6xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
+              <Link href="/onboarding" className="text-gray-600 hover:text-primary transition-colors">
+                <ArrowLeft className="h-6 w-6" />
+              </Link>
               <h1 className="text-2xl font-bold text-primary">FoodFlex</h1>
               <div className="hidden md:flex items-center space-x-4">
                 <div className="flex items-center space-x-2 text-gray-600">
@@ -212,7 +215,6 @@ export default function CustomerHomePage() {
       {/* Components */}
       <CartFooter />
       <OrderTracker />
-      <AIAssistant />
     </div>
   );
 }
