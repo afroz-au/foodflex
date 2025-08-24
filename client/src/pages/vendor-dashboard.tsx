@@ -1,4 +1,4 @@
-import { useRoute } from "wouter";
+import { useRoute, Link } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/use-auth";
+import { useWebSocket } from "@/hooks/use-websocket";
+import { ArrowLeft, Bell } from "lucide-react";
+import { useEffect, useState } from "react";
 
 interface Order {
   id: string;
@@ -30,8 +33,27 @@ export default function VendorDashboardPage() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const { user, logout } = useAuth();
+  const [newOrdersCount, setNewOrdersCount] = useState(0);
 
   const restaurantId = params?.restaurantId!;
+
+  // WebSocket for real-time order updates
+  const { sendMessage } = useWebSocket((message) => {
+    if (message.type === 'new_order' && message.order?.restaurantId === restaurantId) {
+      // Refresh orders when new order comes in
+      queryClient.invalidateQueries({ queryKey: ["/api/vendor/orders", restaurantId] });
+      
+      // Show notification
+      toast({
+        title: "New Order Received!",
+        description: `Order #${message.order.id.slice(-8)} - ₹${message.order.total}`,
+        duration: 5000,
+      });
+      
+      // Increment new orders counter
+      setNewOrdersCount(prev => prev + 1);
+    }
+  });
 
   const { data: orders = [], isLoading } = useQuery<Order[]>({
     queryKey: ["/api/vendor/orders", restaurantId],
@@ -120,12 +142,26 @@ export default function VendorDashboardPage() {
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-secondary">Vendor Dashboard</h1>
-              <p className="text-gray-600">Restaurant Management</p>
+            <div className="flex items-center space-x-4">
+              <Link href="/onboarding" className="text-gray-600 hover:text-primary transition-colors">
+                <ArrowLeft className="h-6 w-6" />
+              </Link>
+              <div>
+                <h1 className="text-2xl font-bold text-secondary">Vendor Dashboard</h1>
+                <p className="text-gray-600">Restaurant Management</p>
+              </div>
+              {newOrdersCount > 0 && (
+                <div className="flex items-center space-x-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full animate-pulse">
+                  <Bell className="h-4 w-4" />
+                  <span className="text-sm font-medium">{newOrdersCount} new order{newOrdersCount > 1 ? 's' : ''}</span>
+                </div>
+              )}
             </div>
             <div className="flex items-center space-x-4">
-              <div className="gradient-accent text-white px-4 py-2 rounded-2xl">
+              <div 
+                className="gradient-accent text-white px-4 py-2 rounded-2xl cursor-pointer"
+                onClick={() => setNewOrdersCount(0)}
+              >
                 <span className="font-bold">{orders.length}</span> orders today
               </div>
               <Button
