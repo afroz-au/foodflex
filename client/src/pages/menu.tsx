@@ -194,7 +194,7 @@ export default function MenuPage() {
                     <p className="text-gray-600 text-sm mb-2">{item.description}</p>
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-primary text-lg">
-                        ${item.price}
+                        ₹{item.price}
                       </span>
                       <Button
                         onClick={() => handleAddToCart(item)}

@@ -138,7 +138,7 @@ export default function OnboardingPage() {
             />
             
             <h1 className="text-3xl font-bold text-secondary mb-2">Welcome to FoodFlex</h1>
-            <p className="text-gray-600 mb-8">Your favorite food, delivered fast</p>
+            <p className="text-gray-600 mb-8">Fresh food from mall food courts</p>
             
             <div className="space-y-4">
               <Button

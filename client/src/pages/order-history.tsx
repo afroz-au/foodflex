@@ -165,7 +165,7 @@ export default function OrderHistoryPage() {
                           {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                         </Badge>
                         <p className="text-lg font-bold text-primary">
-                          ${order.total}
+                          ₹{order.total}
                         </p>
                       </div>
                     </div>
@@ -179,7 +179,7 @@ export default function OrderHistoryPage() {
                             data-testid={`text-item-${order.id}-${itemIndex}`}
                           >
                             <span>{item.quantity}x {item.name}</span>
-                            <span>${(parseFloat(item.price) * item.quantity).toFixed(2)}</span>
+                            <span>₹{(parseFloat(item.price) * item.quantity).toFixed(0)}</span>
                           </div>
                         ))}
                       </div>

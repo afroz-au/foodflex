@@ -195,7 +195,7 @@ export function AIAssistant() {
                             <CardContent className="p-3">
                               <div className="flex items-center justify-between mb-1">
                                 <span className="font-medium text-sm">{rec.name}</span>
-                                <span className="text-primary font-bold text-sm">${rec.price}</span>
+                                <span className="text-primary font-bold text-sm">₹{rec.price}</span>
                               </div>
                               <p className="text-xs text-gray-600 mb-2">
                                 From {rec.restaurant}

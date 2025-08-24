@@ -179,7 +179,7 @@ export default function VendorDashboardPage() {
                         ))}
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-primary">${order.total}</span>
+                        <span className="font-bold text-primary">₹{order.total}</span>
                         <Button
                           onClick={() => handleStatusUpdate(order.id, "preparing")}
                           className="gradient-accent text-white"
@@ -232,7 +232,7 @@ export default function VendorDashboardPage() {
                         ))}
                       </div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-bold text-primary">${order.total}</span>
+                        <span className="font-bold text-primary">₹{order.total}</span>
                         <div className="text-right">
                           <div className="text-sm text-gray-600">Est. ready in</div>
                           <div className="font-bold text-lg">{order.estimatedTime} min</div>
@@ -300,7 +300,7 @@ export default function VendorDashboardPage() {
                         ))}
                       </div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-bold text-primary">${order.total}</span>
+                        <span className="font-bold text-primary">₹{order.total}</span>
                         <div className="text-center">
                           <div className="text-2xl">🎉</div>
                           <div className="text-xs text-accent font-medium">Order Ready!</div>

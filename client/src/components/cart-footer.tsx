@@ -126,7 +126,7 @@ export function CartFooter() {
             </div>
             <div className="flex items-center space-x-4">
               <span className="font-bold text-lg" data-testid="text-cart-total">
-                ${subtotal.toFixed(2)}
+                ₹{subtotal.toFixed(0)}
               </span>
               <Dialog open={showCart} onOpenChange={setShowCart}>
                 <DialogTrigger asChild>
@@ -156,7 +156,7 @@ export function CartFooter() {
                             <p className="text-sm text-gray-600">Qty: {item.quantity}</p>
                           </div>
                           <span className="font-semibold">
-                            ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                            ₹{(parseFloat(item.price) * item.quantity).toFixed(0)}
                           </span>
                         </div>
                       ))}
@@ -166,15 +166,15 @@ export function CartFooter() {
                     <div className="border-t pt-4 space-y-2">
                       <div className="flex justify-between">
                         <span>Subtotal</span>
-                        <span>${subtotal.toFixed(2)}</span>
+                        <span>₹{subtotal.toFixed(0)}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Delivery Fee</span>
-                        <span>${deliveryFee.toFixed(2)}</span>
+                        <span>₹{deliveryFee.toFixed(0)}</span>
                       </div>
                       <div className="flex justify-between font-bold text-lg border-t pt-2">
                         <span>Total</span>
-                        <span>${total.toFixed(2)}</span>
+                        <span>₹{total.toFixed(0)}</span>
                       </div>
                     </div>
 
@@ -195,7 +195,7 @@ export function CartFooter() {
                         className="flex-1 gradient-primary"
                         data-testid="button-checkout"
                       >
-                        {createOrderMutation.isPending ? "Placing Order..." : `Checkout $${total.toFixed(2)}`}
+                        {createOrderMutation.isPending ? "Placing Order..." : `Checkout ₹${total.toFixed(0)}`}
                       </Button>
                     </div>
                   </div>

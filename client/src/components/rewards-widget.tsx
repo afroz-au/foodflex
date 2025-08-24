@@ -46,7 +46,7 @@ export function RewardsWidget() {
           </div>
         </div>
         <span className="font-bold" data-testid="text-gift-card-balance">
-          ${parseFloat(rewards.giftCardBalance).toFixed(0)}
+          ₹{parseFloat(rewards.giftCardBalance).toFixed(0)}
         </span>
       </div>
       

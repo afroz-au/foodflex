@@ -253,7 +253,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         // Award gift card if goal reached
         if (newCount >= rewards.weeklyGoal) {
-          newBalance += 25; // $25 reward
+          newBalance += 500; // ₹500 reward
         }
 
         await storage.updateCustomerRewards(req.user.id, {

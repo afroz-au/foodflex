@@ -25,7 +25,20 @@ interface Restaurant {
 export default function CustomerHomePage() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCity, setSelectedCity] = useState("Mumbai");
+  const [selectedMall, setSelectedMall] = useState("Phoenix MarketCity");
   const { user, logout } = useAuth();
+
+  const cities = [
+    { name: "Mumbai", malls: ["Phoenix MarketCity", "Palladium Mall", "R City Mall"] },
+    { name: "Delhi", malls: ["Select City Walk", "DLF Mall of India", "Ambience Mall"] },
+    { name: "Bangalore", malls: ["UB City Mall", "Forum Mall", "Phoenix Marketcity"] },
+    { name: "Chennai", malls: ["Express Avenue", "Phoenix MarketCity", "Forum Vijaya Mall"] },
+    { name: "Hyderabad", malls: ["Inorbit Mall", "Forum Sujana Mall", "GVK One Mall"] },
+    { name: "Pune", malls: ["Phoenix MarketCity", "Amanora Mall", "Westend Mall"] },
+  ];
+
+  const currentCityData = cities.find(city => city.name === selectedCity) || cities[0];
 
   const { data: restaurants = [], isLoading } = useQuery<Restaurant[]>({
     queryKey: ["/api/restaurants"],
@@ -63,9 +76,34 @@ export default function CustomerHomePage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <h1 className="text-2xl font-bold text-primary">FoodFlex</h1>
-              <div className="hidden md:flex items-center space-x-2 text-gray-600">
-                <i className="fas fa-map-marker-alt"></i>
-                <span>123 Main St, City</span>
+              <div className="hidden md:flex items-center space-x-4">
+                <div className="flex items-center space-x-2 text-gray-600">
+                  <i className="fas fa-map-marker-alt"></i>
+                  <select 
+                    value={selectedCity} 
+                    onChange={(e) => {
+                      setSelectedCity(e.target.value);
+                      const newCityData = cities.find(city => city.name === e.target.value);
+                      setSelectedMall(newCityData?.malls[0] || "");
+                    }}
+                    className="bg-transparent border-none outline-none font-medium cursor-pointer"
+                  >
+                    {cities.map(city => (
+                      <option key={city.name} value={city.name}>{city.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="text-gray-600">
+                  <select 
+                    value={selectedMall} 
+                    onChange={(e) => setSelectedMall(e.target.value)}
+                    className="bg-transparent border-none outline-none cursor-pointer"
+                  >
+                    {currentCityData.malls.map(mall => (
+                      <option key={mall} value={mall}>{mall}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
             
@@ -153,7 +191,7 @@ export default function CustomerHomePage() {
                       {restaurant.prepTime}
                     </span>
                     <span className="text-primary font-semibold">
-                      ${restaurant.deliveryFee} delivery
+                      ₹{restaurant.deliveryFee} delivery
                     </span>
                   </div>
                 </CardContent>
