@@ -38,8 +38,8 @@ export default function OnboardingPage() {
       if (role === "customer") {
         setLocation("/customer");
       } else {
-        // For vendor, redirect to restaurant selection or dashboard
-        setLocation("/vendor/restaurant-1"); // In real app, implement restaurant selection
+        // For vendor, show restaurant selection
+        setLocation("/vendor-select");
       }
     } catch (error: any) {
       toast({

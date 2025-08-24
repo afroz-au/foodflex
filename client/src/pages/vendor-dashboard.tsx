@@ -39,19 +39,25 @@ export default function VendorDashboardPage() {
 
   // WebSocket for real-time order updates
   const { sendMessage } = useWebSocket((message) => {
-    if (message.type === 'new_order' && message.order?.restaurantId === restaurantId) {
-      // Refresh orders when new order comes in
-      queryClient.invalidateQueries({ queryKey: ["/api/vendor/orders", restaurantId] });
+    console.log('Vendor WebSocket message:', message);
+    if (message.type === 'new_order') {
+      const orderRestaurantId = message.order?.restaurantId;
+      console.log(`Comparing order restaurant ${orderRestaurantId} with vendor restaurant ${restaurantId}`);
       
-      // Show notification
-      toast({
-        title: "New Order Received!",
-        description: `Order #${message.order.id.slice(-8)} - ₹${message.order.total}`,
-        duration: 5000,
-      });
-      
-      // Increment new orders counter
-      setNewOrdersCount(prev => prev + 1);
+      if (orderRestaurantId === restaurantId) {
+        // Refresh orders when new order comes in for this restaurant
+        queryClient.invalidateQueries({ queryKey: ["/api/vendor/orders", restaurantId] });
+        
+        // Show notification
+        toast({
+          title: "New Order Received!",
+          description: `Order #${message.order.id.slice(-8)} - ₹${message.order.total}`,
+          duration: 5000,
+        });
+        
+        // Increment new orders counter
+        setNewOrdersCount(prev => prev + 1);
+      }
     }
   });
 

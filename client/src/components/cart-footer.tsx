@@ -106,32 +106,40 @@ export function CartFooter() {
 
   return (
     <>
-      {/* Cart Footer */}
+      {/* Cart Footer - More prominent display */}
       <AnimatePresence>
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg z-30"
+          className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-primary to-orange-500 text-white p-4 shadow-xl z-30"
           data-testid="cart-footer"
         >
           <div className="max-w-6xl mx-auto flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">
+              <div className="bg-white text-primary rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold animate-pulse">
                 {itemCount}
               </div>
-              <span className="font-semibold" data-testid="text-restaurant-name">
-                {restaurant?.name || "Restaurant"}
-              </span>
+              <div>
+                <div className="font-semibold text-white" data-testid="text-restaurant-name">
+                  {restaurant?.name || "Restaurant"}
+                </div>
+                <div className="text-xs text-white/80">
+                  {itemCount} item{itemCount > 1 ? 's' : ''} in cart
+                </div>
+              </div>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="font-bold text-lg" data-testid="text-cart-total">
-                ₹{subtotal.toFixed(0)}
-              </span>
+              <div className="text-right">
+                <div className="font-bold text-xl text-white" data-testid="text-cart-total">
+                  ₹{subtotal.toFixed(0)}
+                </div>
+                <div className="text-xs text-white/80">+ ₹{deliveryFee.toFixed(0)} delivery</div>
+              </div>
               <Dialog open={showCart} onOpenChange={setShowCart}>
                 <DialogTrigger asChild>
                   <Button 
-                    className="gradient-primary text-white hover:shadow-lg transition-all"
+                    className="bg-white text-primary hover:bg-gray-100 font-bold px-6 py-2 shadow-lg transition-all"
                     data-testid="button-view-cart"
                   >
                     View Cart

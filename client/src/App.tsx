@@ -8,6 +8,7 @@ import OnboardingPage from "@/pages/onboarding";
 import CustomerHomePage from "@/pages/customer-home";
 import MenuPage from "@/pages/menu";
 import VendorDashboardPage from "@/pages/vendor-dashboard";
+import VendorSelectPage from "@/pages/vendor-select";
 import OrderHistoryPage from "@/pages/order-history";
 import NotFound from "@/pages/not-found";
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={OnboardingPage} />
       <Route path="/customer" component={CustomerHomePage} />
       <Route path="/menu/:restaurantId" component={MenuPage} />
+      <Route path="/vendor-select" component={VendorSelectPage} />
       <Route path="/vendor/:restaurantId" component={VendorDashboardPage} />
       <Route path="/orders" component={OrderHistoryPage} />
       <Route component={NotFound} />
