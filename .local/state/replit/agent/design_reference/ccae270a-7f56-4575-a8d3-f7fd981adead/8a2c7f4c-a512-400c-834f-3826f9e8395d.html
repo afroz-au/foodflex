@@ -1,0 +1,758 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieExpress - Complete Food Ordering Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#1A202C',
+                        accent: '#10B981',
+                        warning: '#F59E0B',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: OnboardingScreen -->
+    <div id="onboarding-screen" class="min-h-screen bg-gradient-to-br from-primary to-orange-600 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
+            <!-- Food delivery hero image -->
+            <img src="https://pixabay.com/get/g3251d36814aac937dc8d0dffcb7ade7637d483b4b447a69f5ebbafeaf602963a1740baaf53ecc30e27e797c2bad9312f2b65d2bb11786469d5b3d8a17353c196_1280.jpg" alt="Delicious food spread with pizza, burgers and fries" class="w-full h-48 object-cover rounded-2xl mb-6">
+            
+            <h1 class="text-3xl font-bold text-secondary mb-2">Welcome to FoodieExpress</h1>
+            <p class="text-gray-600 mb-8">Your favorite food, delivered fast</p>
+            
+            <div class="space-y-4">
+                <button class="w-full bg-primary text-white py-4 rounded-2xl font-semibold text-lg hover:bg-orange-600 transition-all" data-event="click:selectCustomerRole">
+                    <i class="fas fa-user mr-3"></i>Continue as Customer
+                </button>
+                <button class="w-full bg-gray-100 text-secondary py-4 rounded-2xl font-semibold text-lg hover:bg-gray-200 transition-all" data-event="click:selectVendorRole">
+                    <i class="fas fa-store mr-3"></i>I'm a Restaurant
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: OnboardingScreen -->
+
+    <!-- @COMPONENT: CustomerMainApp -->
+    <div id="customer-app" class="hidden min-h-screen bg-gray-50">
+        <!-- Navigation Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+            <div class="max-w-6xl mx-auto px-4 py-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <h1 class="text-2xl font-bold text-primary">FoodieExpress</h1>
+                        <div class="hidden md:flex items-center space-x-2 text-gray-600">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-bind="user.address">123 Main St, City</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- Gamified Rewards Widget -->
+                        <div class="bg-gradient-to-r from-accent to-green-600 rounded-2xl px-4 py-2 text-white">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-gift"></i>
+                                <div>
+                                    <div class="text-xs font-medium">Weekly Goal: 3/5 orders</div>
+                                    <div class="w-16 bg-white/30 rounded-full h-1 mt-1">
+                                        <div class="bg-white rounded-full h-1 w-3/5"></div>
+                                    </div>
+                                </div>
+                                <span class="font-bold">$25</span>
+                            </div>
+                        </div>
+                        
+                        <button class="p-2 text-gray-600 hover:text-primary transition-colors">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="mt-4 relative">
+                    <input type="text" placeholder="Search restaurants or cuisines..." class="w-full bg-gray-100 rounded-2xl pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto px-4 py-6">
+            <!-- Restaurant Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- @MAP: restaurants.map(restaurant => ( -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all cursor-pointer" data-event="click:openRestaurant">
+                    <!-- Italian restaurant with wood-fired pizza -->
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Authentic Italian pizzeria with wood-fired oven" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg" data-bind="restaurant.name">Mama's Italian Kitchen</h3>
+                            <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium" data-bind="restaurant.rating">4.8</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2" data-bind="restaurant.cuisine">Italian • Pizza • Pasta</p>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500"><i class="fas fa-clock mr-1"></i><span data-bind="restaurant.prepTime">25-35 min</span></span>
+                            <span class="text-primary font-semibold">$2.99 delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all cursor-pointer">
+                    <!-- Asian fusion restaurant with sushi and ramen -->
+                    <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Fresh sushi and Asian fusion dishes" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Dragon Bowl Asian</h3>
+                            <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium">4.6</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2">Asian • Sushi • Ramen</p>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500"><i class="fas fa-clock mr-1"></i>20-30 min</span>
+                            <span class="text-primary font-semibold">$1.99 delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all cursor-pointer">
+                    <!-- Mexican taco restaurant -->
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Colorful Mexican tacos with fresh ingredients" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">El Corazón Tacos</h3>
+                            <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium">4.7</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2">Mexican • Tacos • Burritos</p>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500"><i class="fas fa-clock mr-1"></i>15-25 min</span>
+                            <span class="text-primary font-semibold">$3.49 delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all cursor-pointer">
+                    <!-- American burger restaurant -->
+                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Gourmet burgers with crispy fries" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Burger Paradise</h3>
+                            <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium">4.5</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2">American • Burgers • Fries</p>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500"><i class="fas fa-clock mr-1"></i>20-30 min</span>
+                            <span class="text-primary font-semibold">$2.49 delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all cursor-pointer">
+                    <!-- Indian curry restaurant -->
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Authentic Indian curry and naan bread" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Spice Garden India</h3>
+                            <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium">4.9</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2">Indian • Curry • Tandoori</p>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500"><i class="fas fa-clock mr-1"></i>30-40 min</span>
+                            <span class="text-primary font-semibold">$1.99 delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all cursor-pointer">
+                    <!-- Mediterranean restaurant -->
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Fresh Mediterranean salad with olives and feta" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Mediterranean Fresh</h3>
+                            <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium">4.6</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-2">Mediterranean • Healthy • Salads</p>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-500"><i class="fas fa-clock mr-1"></i>15-25 min</span>
+                            <span class="text-primary font-semibold">$2.99 delivery</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </main>
+
+        <!-- Persistent Cart Footer -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-lg" style="display: none;" id="cart-footer">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold" data-bind="cart.itemCount">3</div>
+                    <span class="font-semibold" data-bind="cart.restaurantName">Mama's Italian Kitchen</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="font-bold text-lg" data-bind="cart.subtotal">$47.85</span>
+                    <button class="bg-primary text-white px-6 py-3 rounded-2xl font-semibold hover:bg-orange-600 transition-colors" data-event="click:openCart">
+                        View Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Order Tracker -->
+        <div class="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-warning to-yellow-500 text-white p-4 shadow-lg" id="order-tracker" style="display: none;">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="animate-pulse">
+                            <i class="fas fa-utensils text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold" data-bind="activeOrder.status">Preparing your order</div>
+                            <div class="text-sm opacity-90" data-bind="activeOrder.restaurant">Mama's Italian Kitchen</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-bold text-2xl" data-bind="activeOrder.countdown">18:42</div>
+                        <div class="text-sm opacity-90">Est. time remaining</div>
+                    </div>
+                </div>
+                <div class="mt-3 bg-white/20 rounded-full h-2">
+                    <div class="bg-white rounded-full h-2 w-2/3 transition-all duration-1000"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CustomerMainApp -->
+
+    <!-- @COMPONENT: MenuScreen -->
+    <div id="menu-screen" class="hidden min-h-screen bg-gray-50">
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+            <div class="max-w-4xl mx-auto px-4 py-3">
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 hover:text-primary transition-colors" data-event="click:goBack">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-xl font-bold text-secondary" data-bind="restaurant.name">Mama's Italian Kitchen</h1>
+                        <p class="text-sm text-gray-600" data-bind="restaurant.info">Italian • Pizza • Pasta • 25-35 min</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Restaurant Hero -->
+        <div class="max-w-4xl mx-auto">
+            <!-- Italian restaurant interior with warm lighting -->
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=300" alt="Cozy Italian restaurant interior with warm lighting" class="w-full h-64 object-cover">
+        </div>
+
+        <!-- Menu Categories -->
+        <div class="max-w-4xl mx-auto px-4 py-6">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-secondary mb-4">Menu</h2>
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <button class="bg-primary text-white px-4 py-2 rounded-full font-medium whitespace-nowrap">Appetizers</button>
+                    <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">Pizza</button>
+                    <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">Pasta</button>
+                    <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-full font-medium whitespace-nowrap hover:bg-gray-200">Desserts</button>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="space-y-4">
+                <!-- @MAP: menuItems.map(item => ( -->
+                <div class="bg-white rounded-2xl shadow-md p-4 flex items-start space-x-4 hover:shadow-lg transition-all">
+                    <!-- Delicious bruschetta appetizer -->
+                    <img src="https://pixabay.com/get/g780b81877f3a8a90d75da507a2baa6a6ef90ae3428a30515d4442a57ae42a58f5ad69656acaa04a1ed71174afbb82fb56d9431f3a2b54c1a642299df991eaa88_1280.jpg" alt="Fresh bruschetta with tomatoes and basil" class="w-20 h-20 rounded-xl object-cover">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-1" data-bind="item.name">Bruschetta Classica</h3>
+                        <p class="text-gray-600 text-sm mb-2" data-bind="item.description">Toasted bread topped with fresh tomatoes, basil, and garlic</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary text-lg" data-bind="item.price">$8.95</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-xl font-medium hover:bg-orange-600 transition-colors" data-event="click:addToCart">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-4 flex items-start space-x-4 hover:shadow-lg transition-all">
+                    <!-- Creamy pasta carbonara -->
+                    <img src="https://pixabay.com/get/ga7af78312a8dae6971597046bc1ee5284bdba13c3298191aeb85446272d38ea3036157079884373a615283937a51524401ab165f7a8ae82d32b4aa46bc2a2bee_1280.jpg" alt="Creamy pasta carbonara with pancetta" class="w-20 h-20 rounded-xl object-cover">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-1">Spaghetti Carbonara</h3>
+                        <p class="text-gray-600 text-sm mb-2">Creamy pasta with pancetta, egg, and parmesan cheese</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary text-lg">$16.95</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-xl font-medium hover:bg-orange-600 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md p-4 flex items-start space-x-4 hover:shadow-lg transition-all">
+                    <!-- Margherita pizza -->
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=120" alt="Classic Margherita pizza with fresh mozzarella" class="w-20 h-20 rounded-xl object-cover">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-1">Pizza Margherita</h3>
+                        <p class="text-gray-600 text-sm mb-2">Fresh mozzarella, tomato sauce, and basil on wood-fired crust</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-primary text-lg">$18.95</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-xl font-medium hover:bg-orange-600 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MenuScreen -->
+
+    <!-- @COMPONENT: VendorDashboard -->
+    <div id="vendor-dashboard" class="hidden min-h-screen bg-gray-50">
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="max-w-6xl mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-secondary">Vendor Dashboard</h1>
+                        <p class="text-gray-600" data-bind="vendor.restaurantName">Mama's Italian Kitchen</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-accent text-white px-4 py-2 rounded-2xl">
+                            <span class="font-bold" data-bind="vendor.todayOrders">23</span> orders today
+                        </div>
+                        <button class="p-2 text-gray-600 hover:text-primary transition-colors">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Incoming Orders -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-secondary mb-4 flex items-center">
+                        <i class="fas fa-clock text-warning mr-2"></i>
+                        Incoming Orders (3)
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <!-- @MAP: incomingOrders.map(order => ( -->
+                        <div class="border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-lg" data-bind="order.id">#1247</span>
+                                <span class="bg-warning text-white px-2 py-1 rounded-full text-sm font-medium">Pending</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-2" data-bind="order.customer">John D. • <span data-bind="order.time">2:34 PM</span></p>
+                            <div class="text-sm space-y-1 mb-3">
+                                <div data-bind="order.item1">1x Spaghetti Carbonara</div>
+                                <div data-bind="order.item2">1x Pizza Margherita</div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-primary" data-bind="order.total">$35.90</span>
+                                <button class="bg-accent text-white px-4 py-2 rounded-xl font-medium hover:bg-green-600 transition-colors" data-event="click:startPrep">
+                                    Start Prep
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-lg">#1248</span>
+                                <span class="bg-warning text-white px-2 py-1 rounded-full text-sm font-medium">Pending</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-2">Sarah M. • 2:41 PM</p>
+                            <div class="text-sm space-y-1 mb-3">
+                                <div>2x Bruschetta Classica</div>
+                                <div>1x Tiramisu</div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-primary">$23.85</span>
+                                <button class="bg-accent text-white px-4 py-2 rounded-xl font-medium hover:bg-green-600 transition-colors">
+                                    Start Prep
+                                </button>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Preparing Orders -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-secondary mb-4 flex items-center">
+                        <i class="fas fa-utensils text-primary mr-2"></i>
+                        Preparing (2)
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-orange-200 bg-orange-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-lg">#1245</span>
+                                <span class="bg-primary text-white px-2 py-1 rounded-full text-sm font-medium">Preparing</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-2">Mike R. • Started 12 min ago</p>
+                            <div class="text-sm space-y-1 mb-3">
+                                <div>1x Pepperoni Pizza</div>
+                                <div>1x Caesar Salad</div>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-primary">$28.90</span>
+                                <div class="text-right">
+                                    <div class="text-sm text-gray-600">Est. ready in</div>
+                                    <div class="font-bold text-lg">8 min</div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 bg-accent text-white py-2 rounded-xl font-medium hover:bg-green-600 transition-colors">
+                                    Ready for Pickup
+                                </button>
+                                <button class="bg-gray-200 text-gray-600 px-3 py-2 rounded-xl hover:bg-gray-300 transition-colors">
+                                    +5 min
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border border-orange-200 bg-orange-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-lg">#1246</span>
+                                <span class="bg-primary text-white px-2 py-1 rounded-full text-sm font-medium">Preparing</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-2">Lisa K. • Started 8 min ago</p>
+                            <div class="text-sm space-y-1 mb-3">
+                                <div>1x Lasagna</div>
+                                <div>1x Garlic Bread</div>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-primary">$19.95</span>
+                                <div class="text-right">
+                                    <div class="text-sm text-gray-600">Est. ready in</div>
+                                    <div class="font-bold text-lg">12 min</div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 bg-accent text-white py-2 rounded-xl font-medium hover:bg-green-600 transition-colors">
+                                    Ready for Pickup
+                                </button>
+                                <button class="bg-gray-200 text-gray-600 px-3 py-2 rounded-xl hover:bg-gray-300 transition-colors">
+                                    +5 min
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ready for Pickup -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-secondary mb-4 flex items-center">
+                        <i class="fas fa-check-circle text-accent mr-2"></i>
+                        Ready for Pickup (1)
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-green-200 bg-green-50 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-bold text-lg">#1244</span>
+                                <span class="bg-accent text-white px-2 py-1 rounded-full text-sm font-medium">Ready</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-2">Tom B. • Ready 3 min ago</p>
+                            <div class="text-sm space-y-1 mb-3">
+                                <div>1x Chicken Parmesan</div>
+                                <div>1x Side Salad</div>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-primary">$24.95</span>
+                                <div class="text-center">
+                                    <div class="text-2xl">🎉</div>
+                                    <div class="text-xs text-accent font-medium">Order Ready!</div>
+                                </div>
+                            </div>
+                            <button class="w-full bg-secondary text-white py-2 rounded-xl font-medium hover:bg-gray-800 transition-colors">
+                                Mark as Completed
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- @END_COMPONENT: VendorDashboard -->
+
+    <!-- @COMPONENT: AIFoodAssistant (Floating Action Button + Chat Modal) -->
+    <div id="ai-assistant-fab" class="fixed bottom-6 right-6 z-50">
+        <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-16 h-16 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-105" data-event="click:openAIChat">
+            <i class="fas fa-robot text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div id="ai-chat-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end md:items-center justify-center p-4">
+        <div class="bg-white rounded-t-3xl md:rounded-3xl w-full md:max-w-md h-3/4 md:h-auto max-h-96 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-secondary">AI Food Assistant</h3>
+                        <p class="text-xs text-gray-600">Ask me for food recommendations!</p>
+                    </div>
+                </div>
+                <button class="p-2 text-gray-400 hover:text-gray-600" data-event="click:closeAIChat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- AI Chat Messages -->
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl px-4 py-2 max-w-xs">
+                        <p class="text-sm">Hi! I'm your AI food assistant. Tell me what you're craving and I'll recommend the perfect dishes from nearby restaurants! 🍕🌮🍜</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-3 justify-end">
+                    <div class="bg-primary text-white rounded-2xl px-4 py-2 max-w-xs">
+                        <p class="text-sm">I want something cheesy and spicy</p>
+                    </div>
+                    <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-user text-gray-600 text-sm"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="bg-gray-100 rounded-2xl px-4 py-2 max-w-xs">
+                        <p class="text-sm mb-2">Perfect! I found some amazing cheesy and spicy options for you:</p>
+                        <div class="space-y-2">
+                            <div class="bg-white rounded-xl p-3 border border-gray-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-medium text-sm">Spicy Pepperoni Pizza</span>
+                                    <span class="text-primary font-bold text-sm">$18.95</span>
+                                </div>
+                                <p class="text-xs text-gray-600 mb-2">From Mama's Italian Kitchen</p>
+                                <button class="bg-primary text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-orange-600 transition-colors">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex space-x-2">
+                    <input type="text" placeholder="Describe what you're craving..." class="flex-1 bg-gray-100 rounded-2xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                    <button class="bg-primary text-white px-4 py-2 rounded-2xl hover:bg-orange-600 transition-colors">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AIFoodAssistant -->
+
+    <!-- @COMPONENT: OrderHistory -->
+    <div id="order-history" class="hidden min-h-screen bg-gray-50">
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+            <div class="max-w-4xl mx-auto px-4 py-3">
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 hover:text-primary transition-colors" data-event="click:goBack">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-secondary">Order History</h1>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-4xl mx-auto px-4 py-6">
+            <div class="space-y-4">
+                <!-- @MAP: orderHistory.map(order => ( -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg" data-bind="order.restaurant">Mama's Italian Kitchen</h3>
+                            <p class="text-gray-600 text-sm" data-bind="order.date">March 15, 2024 • 7:30 PM</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">Delivered</span>
+                            <p class="text-lg font-bold text-primary mt-1" data-bind="order.total">$35.90</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm" data-bind="order.item1">
+                                <span>1x Spaghetti Carbonara</span>
+                                <span>$16.95</span>
+                            </div>
+                            <div class="flex justify-between text-sm" data-bind="order.item2">
+                                <span>1x Pizza Margherita</span>
+                                <span>$18.95</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 rounded-xl font-medium hover:bg-orange-600 transition-colors">
+                                Reorder
+                            </button>
+                            <button class="flex-1 bg-gray-100 text-gray-600 py-2 rounded-xl font-medium hover:bg-gray-200 transition-colors">
+                                Rate Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg">Dragon Bowl Asian</h3>
+                            <p class="text-gray-600 text-sm">March 12, 2024 • 6:45 PM</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">Delivered</span>
+                            <p class="text-lg font-bold text-primary mt-1">$24.50</p>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        <div class="space-y-2 mb-4">
+                            <div class="flex justify-between text-sm">
+                                <span>1x Chicken Teriyaki Bowl</span>
+                                <span>$14.95</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>1x Miso Soup</span>
+                                <span>$4.95</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>1x Green Tea</span>
+                                <span>$2.95</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="flex-1 bg-primary text-white py-2 rounded-xl font-medium hover:bg-orange-600 transition-colors">
+                                Reorder
+                            </button>
+                            <button class="flex-1 bg-gray-100 text-gray-600 py-2 rounded-xl font-medium hover:bg-gray-200 transition-colors">
+                                Rate Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </main>
+    </div>
+    <!-- @END_COMPONENT: OrderHistory -->
+
+    <script>
+        // Demo functionality for mockup interactions
+        (function() {
+            // Screen switching functionality
+            const screens = {
+                onboarding: document.getElementById('onboarding-screen'),
+                customer: document.getElementById('customer-app'),
+                menu: document.getElementById('menu-screen'),
+                vendor: document.getElementById('vendor-dashboard'),
+                history: document.getElementById('order-history')
+            };
+
+            const aiModal = document.getElementById('ai-chat-modal');
+            const aiFab = document.getElementById('ai-assistant-fab');
+            const cartFooter = document.getElementById('cart-footer');
+            const orderTracker = document.getElementById('order-tracker');
+
+            function showScreen(screenName) {
+                Object.values(screens).forEach(screen => screen.classList.add('hidden'));
+                if (screens[screenName]) {
+                    screens[screenName].classList.remove('hidden');
+                }
+            }
+
+            // Onboarding role selection
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event="click:selectCustomerRole"]')) {
+                    showScreen('customer');
+                    // Show cart footer and AI assistant after 2 seconds
+                    setTimeout(() => {
+                        cartFooter.style.display = 'block';
+                        aiFab.style.display = 'block';
+                    }, 2000);
+                    // Show order tracker after 5 seconds
+                    setTimeout(() => {
+                        orderTracker.style.display = 'block';
+                    }, 5000);
+                }
+                
+                if (e.target.closest('[data-event="click:selectVendorRole"]')) {
+                    showScreen('vendor');
+                }
+
+                if (e.target.closest('[data-event="click:openRestaurant"]')) {
+                    showScreen('menu');
+                }
+
+                if (e.target.closest('[data-event="click:goBack"]')) {
+                    showScreen('customer');
+                }
+
+                if (e.target.closest('[data-event="click:openAIChat"]')) {
+                    aiModal.classList.remove('hidden');
+                }
+
+                if (e.target.closest('[data-event="click:closeAIChat"]')) {
+                    aiModal.classList.add('hidden');
+                }
+            });
+
+            // Countdown timer simulation
+            let countdown = 18 * 60 + 42; // 18:42 in seconds
+            setInterval(() => {
+                if (countdown > 0) {
+                    countdown--;
+                    const minutes = Math.floor(countdown / 60);
+                    const seconds = countdown % 60;
+                    const timeDisplay = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    const countdownEl = document.querySelector('[data-bind="activeOrder.countdown"]');
+                    if (countdownEl) {
+                        countdownEl.textContent = timeDisplay;
+                    }
+                }
+            }, 1000);
+
+            // Progress bar animation
+            setInterval(() => {
+                const progressBar = orderTracker.querySelector('.bg-white');
+                if (progressBar) {
+                    const currentWidth = parseInt(progressBar.style.width) || 66;
+                    if (currentWidth < 100) {
+                        progressBar.style.width = (currentWidth + 1) + '%';
+                    }
+                }
+            }, 2000);
+        })();
+    </script>
+</body>
+</html>
